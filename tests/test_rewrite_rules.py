@@ -108,7 +108,7 @@ class TestRewriteRules(unittest.TestCase):
             self.assertEqual(outer_ext[0].lean_theorem, "rule04_unsound_nullable")
             self.assertIn("outer join", outer_ext[0].reason.lower())
 
-            null_lit = scan_sql_text(conn, "SELECT m.x FROM m WHERE m.x = NULL OR m.x <> NULL")
+            null_lit = scan_sql_text(conn, "SELECT m.x FROM m WHERE m.x = NULL OR m.x <> NULL",rules="rule04")
             self.assertEqual(len(null_lit), 1)
             self.assertFalse(null_lit[0].allowed)
             self.assertEqual(null_lit[0].lean_theorem, "rule04_unsound_nullable")

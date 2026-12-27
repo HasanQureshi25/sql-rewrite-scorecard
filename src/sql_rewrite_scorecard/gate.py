@@ -9,6 +9,7 @@ import sqlite3
 from collections.abc import Collection
 from dataclasses import replace
 from pathlib import Path
+from sql_rewrite_scorecard.rule16_null_comparison import check_rule16_null_comparison
 
 from sql_rewrite_scorecard.ast_visitors import (
     analyze_query_tokens,
@@ -117,7 +118,7 @@ def _scan_block_extra_rules(
             findings.extend(check_rule02_count(conn, branch_unwrapped, node, tables, columns, **ctx))
         where_clauses = (
             extract_clause_slices(branch_unwrapped, frozenset({"WHERE"}))
-            if active_rules & frozenset({"rule04", "rule05", "rule10", "rule15"})
+            if active_rules & frozenset({"rule04", "rule05", "rule10", "rule15" , "rule16"})
             else []
         )
         if "rule04" in active_rules:
@@ -139,6 +140,12 @@ def _scan_block_extra_rules(
         if "rule15" in active_rules:
             for clause in where_clauses:
                 findings.extend(check_rule15_is_distinct_from(conn, clause, scope, tables, columns, **ctx))
+        if "rule16" in active_rules:
+            null_cmp_clauses = list(where_clauses)
+            null_cmp_clauses.extend(extract_clause_slices(branch_unwrapped, frozenset({"HAVING"})))
+            null_cmp_clauses.extend(extract_case_when_predicates(branch_unwrapped))
+            for clause in null_cmp_clauses:
+                findings.extend(check_rule16_null_comparison(clause, **ctx))
         if "rule12" in active_rules:
             findings.extend(check_rule12_avg(conn, branch_unwrapped, node, tables, columns, **ctx))
         if "rule13" in active_rules:

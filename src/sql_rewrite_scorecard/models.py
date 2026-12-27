@@ -20,6 +20,7 @@ SUPPORTED_RULES: tuple[str, ...] = (
     "rule13",
     "rule14",
     "rule15",
+    "rule16",
 )
 SUPPORTED_RULE_SET: frozenset[str] = frozenset(SUPPORTED_RULES)
 
@@ -100,7 +101,7 @@ class QueryFinding:
             return f"ORDER BY {self.outer_column} ASC LIMIT 1"
         if self.rule == "rule14":
             return f"SUM({self.outer_column})"
-        if self.rule == "rule15":
+        if self.rule in ("rule15", "rule16"):
             return f"{self.outer_column} {self.display_operator} {self.inner_column}".strip()
         return f"{self.outer_column} {self.inner_column}".strip()
 

@@ -9,7 +9,6 @@ import sqlite3
 from collections.abc import Collection
 from dataclasses import replace
 from pathlib import Path
-from sql_rewrite_scorecard.rule16_null_comparison import check_rule16_null_comparison
 
 from sql_rewrite_scorecard.ast_visitors import (
     analyze_query_tokens,
@@ -43,6 +42,7 @@ from sql_rewrite_scorecard.rewrite_rules import (
 )
 from sql_rewrite_scorecard.rule09_coalesce import check_rule09_coalesce_add
 from sql_rewrite_scorecard.rule13_min_limit import check_rule13_min_limit
+from sql_rewrite_scorecard.rule16_null_comparison import check_rule16_null_comparison
 from sql_rewrite_scorecard.rule_sum import check_rule14_sum_of_addition
 from sql_rewrite_scorecard.tokens import (
     extract_case_when_predicates,
@@ -118,7 +118,7 @@ def _scan_block_extra_rules(
             findings.extend(check_rule02_count(conn, branch_unwrapped, node, tables, columns, **ctx))
         where_clauses = (
             extract_clause_slices(branch_unwrapped, frozenset({"WHERE"}))
-            if active_rules & frozenset({"rule04", "rule05", "rule10", "rule15" , "rule16"})
+            if active_rules & frozenset({"rule04", "rule05", "rule10", "rule15", "rule16"})
             else []
         )
         if "rule04" in active_rules:

@@ -60,7 +60,9 @@ class TestRule16NullComparison(unittest.TestCase):
 
     def test_having_and_case_when_flagged(self) -> None:
         self.assertEqual(
-            len(scan_sql_text(self.conn, "SELECT m.note FROM m GROUP BY m.note HAVING COUNT(*) = NULL", rules="rule16")),
+            len(
+                scan_sql_text(self.conn, "SELECT m.note FROM m GROUP BY m.note HAVING COUNT(*) = NULL", rules="rule16")
+            ),
             1,
         )
         self.assertEqual(

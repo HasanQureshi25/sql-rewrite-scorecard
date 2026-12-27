@@ -450,8 +450,7 @@ class TestSqliteScorecardOracle(unittest.TestCase):
         self.assertEqual(
             run_db(ddl_nn, "SELECT MIN(x) FROM t"),
             run_db(ddl_nn, "SELECT x FROM t ORDER BY x ASC LIMIT 1"),
-        )
-        
+        )   
     def test_null_comparison_vs_is_null(self) -> None:
         ddl = [
             "CREATE TABLE r (y INT);",
@@ -461,6 +460,5 @@ class TestSqliteScorecardOracle(unittest.TestCase):
         self.assertEqual(run_db(ddl, "SELECT y FROM r WHERE y IS NULL"), [(None,)])
         self.assertEqual(run_db(ddl, "SELECT y FROM r WHERE y <> NULL"), [])
         self.assertEqual(run_db(ddl, "SELECT y FROM r WHERE y IS NOT NULL"), [(2,)])
-
 if __name__ == "__main__":
     unittest.main()
